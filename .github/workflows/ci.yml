@@ -25,6 +25,11 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Use pinned npm version
+        run: |
+          npm install --global --ignore-scripts --no-audit --no-fund npm@11.21.3
+          test "$(npm --version)" = "11.21.3"
+
       - name: Install dependencies
         run: npm ci
 
@@ -36,6 +41,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Verify PWA output
+        run: |
+          test -f dist/index.html
+          test -f dist/sw.js
+          test -f dist/manifest.webmanifest
 
       - name: Audit production dependencies
         run: npm audit --omit=dev
