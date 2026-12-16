@@ -40,6 +40,9 @@ jobs:
       - name: Audit production dependencies
         run: npm audit --omit=dev
 
+      - name: Audit high and critical development vulnerabilities
+        run: npm audit --audit-level=high
+
   database-security:
     name: Database security
     runs-on: ubuntu-latest
