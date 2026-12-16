@@ -18,39 +18,8 @@ jobs:
       - name: Query registry and resolve latest stable versions
         run: |
           cp package-lock.json /tmp/attendance-lock-before.json
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import {execFileSync} from 'node:child_process';
-          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
-          const view=(name,field)=>{const raw=execFileSync('npm',['view',name,field,'--json'],{encoding:'utf8'}).trim();return raw?JSON.parse(raw):null};
-          const stable=v=>typeof v==='string' && /^\d+\.\d+\.\d+$/.test(v);
-          const cmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]};
-          for (const section of ['dependencies','devDependencies']) {
-            for (const [name,old] of Object.entries(p[section])) {
-              const latest=view(name,'dist-tags.latest');
-              if (!stable(latest)) throw Error('Nonstable latest: '+name);
-              console.log('DIRECT '+JSON.stringify({name,old,latest,engines:view(name+'@'+latest,'engines')??null}));
-              p[section][name]='^'+latest;
-            }
-          }
-          function updateOverrides(obj) {
-            for (const [name,value] of Object.entries(obj)) {
-              if (typeof value==='object') {updateOverrides(value);continue}
-              if (!stable(value)) throw Error('Unexpected override '+name);
-              const packageName=name.replace(/@\^\d+\.\d+\.\d+$/,'');
-              const major=value.split('.')[0];
-              const available=view(packageName+'@'+major,'version');
-              const latest=(Array.isArray(available)?available:[available]).filter(stable).sort(cmp).at(-1);
-              if(!latest)throw Error('Missing compatible override '+name);
-              console.log('OVERRIDE '+JSON.stringify({name,old:value,latest,globalLatest:view(packageName,'dist-tags.latest')}));
-              obj[name]=latest;
-            }
-          }
-          updateOverrides(p.overrides);
-          console.log('NPM_LATEST '+JSON.stringify({current:process.env.npm_config_user_agent||null,latest:view('npm','dist-tags.latest'),engines:view('npm@latest','engines')}));
-          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
-          console.log('MANIFEST '+JSON.stringify(p));
-          JS
+          node -e "console.log('MANIFEST '+JSON.stringify(require('./package.json')))"
+          npm view npm@11 version --json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const v=JSON.parse(s);console.log("NPM_11_LATEST "+JSON.stringify(Array.isArray(v)?v.at(-1):v));})'
           npm --version
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund --strict-peer-deps
           npm update --package-lock-only --ignore-scripts --no-audit --no-fund --strict-peer-deps

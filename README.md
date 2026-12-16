@@ -32,7 +32,7 @@ Jednoduchá webová aplikace pro evidenci osobní docházky. Funguje na počíta
 
 ## Lokální spuštění
 
-Požadován je **Node.js 22.12 nebo novější**.
+Požadován je **Node.js 22.13+ (řada 22), 24.x nebo 26+**. Pro vývoj a CI je doporučena řada 24 LTS.
 
 ```bash
 npm install
