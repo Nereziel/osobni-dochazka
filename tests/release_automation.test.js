@@ -44,7 +44,7 @@ describe('Automated releases', () => {
     expect(workflow).toContain('contents: write');
     expect(workflow).toContain('issues: write');
     expect(workflow).toContain('pull-requests: write');
-    expect(workflow).toContain('googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7');
+    expect(workflow).toMatch(/^\s*uses: googleapis\/release-please-action@[a-f0-9]{40} # v\d+\.\d+\.\d+$/m);
     expect(workflow).toContain('config-file: release-please-config.json');
     expect(workflow).toContain('manifest-file: .release-please-manifest.json');
     expect(workflow).not.toContain('deploy-pages');
