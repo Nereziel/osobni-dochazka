@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.5.0](https://github.com/Nereziel/osobni-dochazka/compare/v3.4.0...v3.5.0) (2026-12-16)
+
+
+### Features
+
+* zaokrouhlení příchodů a odchodů na 5 minut ([#49](https://github.com/Nereziel/osobni-dochazka/issues/49)) ([00926c5](https://github.com/Nereziel/osobni-dochazka/commit/00926c510cae1f5c70fababf721141215e9e8d11))
+
+
+### Bug Fixes
+
+* **deps:** remediate December CVEs and coordinate dependency updates ([#60](https://github.com/Nereziel/osobni-dochazka/issues/60)) ([b059b20](https://github.com/Nereziel/osobni-dochazka/commit/b059b2098dd3b6141e9e04953b40c13b7542de50))
+
 ## [3.4.0](https://github.com/Nereziel/osobni-dochazka/compare/v3.3.0...v3.4.0) (2026-11-27)
 
 
