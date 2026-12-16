@@ -28,7 +28,11 @@ describe('Automated releases', () => {
 
   it('pins the npm version used to generate the lockfile for CI and Cloudflare builds', () => {
     const pkg = JSON.parse(read('package.json'));
-    expect(pkg.packageManager).toBe('npm@11.19.1');
+    expect(pkg.packageManager).toBe('npm@11.21.3');
+    const version = pkg.packageManager.slice(4);
+    for (const workflowPath of ['.github/workflows/ci.yml', '.github/workflows/security.yml']) {
+      expect(read(workflowPath)).toContain(`npm install --global --ignore-scripts --no-audit --no-fund npm@${version}`);
+    }
   });
 
   it('runs a pinned Release Please action only for the main release flow', () => {
